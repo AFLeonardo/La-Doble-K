@@ -22,7 +22,7 @@ try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabMana
 catch (_) { try { db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true }); } catch (__) { db = getFirestore(app); } }
 
 const TZ = 'America/Monterrey';
-const SITE_URL = location.pathname.includes('/admin/') ? '../index.html' : './index.html';
+const SITE_URL = '../index.html';
 const PUESTOS = Array.isArray(window.YK_PUESTOS) ? window.YK_PUESTOS : [];
 const DAY_NAMES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const STATUSES = [['nuevo', 'Nuevo'], ['preparando', 'Preparando'], ['listo', 'Listo'], ['entregado', 'Entregado']];
@@ -586,7 +586,7 @@ function viewStalls() {
     </div>`;
   };
   return `<p class="muted">Sin tocar nada, cada lugar abre y cierra según su horario. Usa <b>Abrir ya</b> si llegas antes, o <b>Cerrado hoy</b> si no abres. Se reinicia solo mañana. (${DAY_PLAIN[d]})</p>
-    ${PUESTOS.length ? '' : '<p class="error">No se pudo cargar la lista de puestos (puestos.js). Revisa que esté subido en la carpeta principal.</p>'}
+    ${PUESTOS.length ? '' : '<p class="error">No se pudo cargar la lista de puestos (puestos.js). Revisa que data/puestos.js esté subido.</p>'}
     <div class="row"><button class="btn small" data-allstalls="open">Abrir todos</button><button class="btn small danger" data-allstalls="closed">Cerrar todos</button></div>
     ${today.map(card).join('')}
     ${others.length ? `<div class="card"><h2>Otros días</h2>${others.map((s) => `<p class="muted">${esc(DAY_NAMES[s.day])}: ${esc(s.market)} · ${esc(s.name)} (${esc(s.opens)}–${esc(s.closes)})</p>`).join('')}</div>` : ''}`;

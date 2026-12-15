@@ -7,20 +7,20 @@
   <meta name="theme-color" content="#0038E2" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="YK Panel" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./admin.css?v=5" />
+  <link rel="stylesheet" href="./css/admin.css?v=6" />
 </head>
 <body>
   <!-- Login -->
   <main id="login" class="login" hidden>
     <form id="login-form" class="login-card" autocomplete="on">
-      <img src="./icon-192.png" alt="" width="88" height="88" />
+      <img src="./icons/icon-192.png" alt="" width="88" height="88" />
       <h1>Yukis Kikis</h1>
       <p>Panel de administración</p>
       <label>Correo<input id="l-email" type="email" autocomplete="username" required /></label>
@@ -58,9 +58,8 @@
   </div>
   <div id="toast" class="toast" role="status" hidden></div>
 
-  <script src="./puestos.js"></script>
-  <script>if(!window.YK_PUESTOS)document.write('<script src="../puestos.js"><\/script>')</script>
-  <script src="./catalog.js?v=7"></script>
-  <script type="module" src="./admin.js?v=8"></script>
+  <script src="../data/puestos.js"></script>
+  <script src="./js/catalog.js?v=8"></script>
+  <script type="module" src="./js/admin.js?v=9"></script>
 </body>
 </html>

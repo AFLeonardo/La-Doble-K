@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <title>Yukis Kikis · Panel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- El panel ahora vive en /admin/. Este archivo solo redirige para que
+       los accesos directos y la app instalada con la dirección vieja sigan funcionando. -->
+  <meta http-equiv="refresh" content="0; url=./admin/" />
+  <script>
+    // Quita el service worker viejo (estaba en la raíz) y manda al panel nuevo.
+    (async () => {
+      try {
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          const rootScope = new URL('./', location.href).href;
+          await Promise.all(regs.filter((r) => r.scope === rootScope).map((r) => r.unregister()));
+        }
+      } catch (_) {}
+      location.replace('./admin/');
+    })();
+  </script>
+</head>
+<body>
+  <p>El panel se movió. <a href="./admin/">Abrir el panel</a></p>
+</body>
+</html>
