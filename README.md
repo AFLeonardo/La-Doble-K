@@ -72,6 +72,36 @@ Al cambiar uno, sube ese número en el HTML que lo carga:
 (`https://jesus0132a.github.io/La-Doble-K/assets/img/brand/og-image.jpg`) porque WhatsApp y Facebook
 no aceptan rutas relativas. Si cambia el dominio, actualízala.
 
+## Seguridad
+
+La página escribe pedidos en Firestore **sin iniciar sesión**, así que la seguridad real
+depende de las reglas de Firebase, no del código de la página. Las reglas están en `firebase/`:
+
+| Archivo                         | Qué protege                                         |
+|---------------------------------|-----------------------------------------------------|
+| `firebase/firestore.rules`      | Pedidos, contador, configuración, stats y privado   |
+| `firebase/database.rules.json`  | Realtime Database (no se usa: cerrada)              |
+| `firebase/storage.rules`        | Storage (no se usa: cerrado)                        |
+
+**Publicarlas** (sin instalar nada): Firebase Console → Firestore Database → Rules → pega el
+contenido de `firestore.rules` → *Publish*. Igual con Realtime Database → Rules y Storage → Rules.
+Antes, cambia `PEGA_AQUI_TU_UID` por el UID de cada cuenta del panel (Authentication → Users).
+
+Con Firebase CLI: `npx firebase-tools deploy --only firestore:rules,database,storage --project yukis-kikis`
+
+Configuración que **no** vive en el repo y hay que mantener en la consola:
+
+- Authentication → Settings → User actions: **desactivar "Enable create (sign-up)"**, para que nadie
+  pueda crearse una cuenta con la API key pública.
+- Google Cloud Console → APIs & Services → Credentials → la API key: restringir a
+  *HTTP referrers* `https://jesus0132a.github.io/*` (y `http://localhost:*` para pruebas) y solo a
+  las APIs Cloud Firestore e Identity Toolkit.
+- App Check (reCAPTCHA) para frenar pedidos falsos automatizados.
+
+La `apiKey` de Firebase que aparece en el código **no es un secreto**: identifica el proyecto.
+Lo que protege los datos son las reglas y lo anterior. Nunca subas al repo contraseñas,
+cuentas de servicio (`serviceAccount*.json`) ni archivos `.env`.
+
 ## Probar en tu computadora
 
 Los videos y el service worker no funcionan abriendo el archivo con doble clic. Usa un servidor local desde la raíz:

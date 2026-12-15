@@ -2,7 +2,7 @@
    Firebase: Auth (correo/contraseña) + Firestore. La página pública lee `config/site` y escribe `orders/*`. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, query, where, orderBy, limit, onSnapshot, getDocs, setDoc, updateDoc, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, query, where, orderBy, limit, onSnapshot, getDocs, setDoc, updateDoc, runTransaction, terminate, clearIndexedDbPersistence } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyBGKEdHsQ3fJJf_cyt5Nb1aOlniVm_VNGk',
@@ -928,6 +928,11 @@ document.addEventListener('click', async (e) => {
     S.chk.checked = {}; render(); await chkSave({ checked: {}, custom: S.chk.custom }, false);
   } else if (act === 'logout') {
     await signOut(auth);
+    /* Borra del equipo la copia local de pedidos (nombres, teléfonos, direcciones) para que no quede
+       al alcance de quien use este celular/computadora después. Si hay otra pestaña del panel abierta
+       no se puede borrar; por eso se avisa. */
+    try { await terminate(db); await clearIndexedDbPersistence(db); location.reload(); }
+    catch (_) { toast('Sesión cerrada. Cierra las otras pestañas del panel para borrar los datos guardados.'); setTimeout(() => location.reload(), 2500); }
   }
 });
 document.addEventListener('click', (e) => { if (e.target.classList && e.target.classList.contains('sheet-back')) { if (S.where && !$('#sheet2').hidden) closeWhere(); else if (S.ed && !$('#sheet2').hidden) { $('#sheet2').hidden = true; S.ed = null; } else if (S.draft) closeSheet(); } });
